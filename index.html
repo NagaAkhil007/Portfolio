@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Naga Akhil | AI & Full Stack Developer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================================
+ROOT
+========================================================= */
+
+:root{
+--bg:#020617;
+--bg2:#081221;
+--white:#ffffff;
+--text:#d7e9ff;
+--muted:#8ca3b8;
+
+--cyan:#00d9ff;
+--purple:#8b5cf6;
+--green:#00ff9d;
+--pink:#ff4fd8;
+
+--glass:rgba(255,255,255,0.05);
+--border:rgba(255,255,255,0.1);
+
+--shadow:
+0 0 20px rgba(0,217,255,0.18),
+0 0 60px rgba(139,92,246,0.12);
+
+--radius:24px;
+}
+
+/* =========================================================
+GLOBAL
+========================================================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Outfit',sans-serif;
+background:var(--bg);
+color:var(--white);
+overflow-x:hidden;
+}
+
+/* =========================================================
+BACKGROUND
+========================================================= */
+
+body::before{
+content:'';
+position:fixed;
+inset:0;
+
+background:
+radial-gradient(circle at top left,
+rgba(0,217,255,0.16),
+transparent 30%),
+
+radial-gradient(circle at bottom right,
+rgba(139,92,246,0.18),
+transparent 30%),
+
+radial-gradient(circle at center,
+rgba(255,79,216,0.08),
+transparent 35%);
+
+z-index:-3;
+}
+
+canvas{
+position:fixed;
+inset:0;
+z-index:-2;
+}
+
+/* =========================================================
+SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar{
+width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+background:linear-gradient(
+var(--cyan),
+var(--purple)
+);
+
+border-radius:20px;
+}
+
+/* =========================================================
+NAVBAR
+========================================================= */
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+z-index:999;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:18px 70px;
+
+backdrop-filter:blur(20px);
+
+background:rgba(0,0,0,0.28);
+
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.logo{
+font-size:28px;
+font-weight:800;
+text-decoration:none;
+color:var(--cyan);
+}
+
+.logo span{
+color:var(--purple);
+}
+
+.nav-links{
+display:flex;
+gap:30px;
+}
+
+.nav-links a{
+color:var(--text);
+text-decoration:none;
+font-size:14px;
+transition:0.3s;
+position:relative;
+}
+
+.nav-links a:hover{
+color:var(--cyan);
+}
+
+.nav-links a::after{
+content:'';
+position:absolute;
+left:0;
+bottom:-8px;
+width:0%;
+height:2px;
+background:linear-gradient(
+90deg,
+var(--cyan),
+var(--purple)
+);
+
+transition:0.4s;
+}
+
+.nav-links a:hover::after{
+width:100%;
+}
+
+.resume-btn{
+padding:12px 24px;
+border-radius:50px;
+background:linear-gradient(
+90deg,
+var(--cyan),
+var(--purple)
+);
+
+color:white;
+text-decoration:none;
+font-weight:600;
+transition:0.4s;
+}
+
+.resume-btn:hover{
+transform:translateY(-5px);
+box-shadow:var(--shadow);
+}
+
+/* =========================================================
+HERO
+========================================================= */
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:150px 80px 100px;
+}
+
+.hero-container{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:70px;
+align-items:center;
+max-width:1400px;
+width:100%;
+}
+
+/* =========================================================
+LEFT
+========================================================= */
+
+.hero-left h4{
+color:var(--green);
+letter-spacing:4px;
+margin-bottom:15px;
+}
+
+.hero-left h1{
+font-size:76px;
+line-height:1;
+margin-bottom:25px;
+}
+
+.hero-left h1 span{
+background:linear-gradient(
+90deg,
+var(--cyan),
+var(--purple),
+var(--pink)
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.typing{
+font-size:24px;
+height:35px;
+color:var(--cyan);
+margin-bottom:25px;
+}
+
+.hero-left p{
+color:var(--muted);
+line-height:1.9;
+font-size:17px;
+margin-bottom:35px;
+}
+
+.hero-buttons{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:16px 34px;
+border-radius:50px;
+text-decoration:none;
+font-weight:700;
+transition:0.4s;
+}
+
+.btn-primary{
+background:linear-gradient(
+90deg,
+var(--cyan),
+var(--purple)
+);
+
+color:white;
+}
+
+.btn-primary:hover{
+transform:translateY(-5px);
+box-shadow:var(--shadow);
+}
+
+.btn-secondary{
+border:1px solid rgba(255,255,255,0.12);
+background:rgba(255,255,255,0.04);
+color:white;
+}
+
+.btn-secondary:hover{
+transform:translateY(-5px);
+background:rgba(255,255,255,0.08);
+}
+
+/* =========================================================
+RIGHT IMAGE
+========================================================= */
+
+.hero-right{
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.photo-wrapper{
+position:relative;
+width:450px;
+height:450px;
+}
+
+.circle1,
+.circle2,
+.circle3{
+position:absolute;
+border-radius:50%;
+animation:rotate 12s linear infinite;
+}
+
+.circle1{
+inset:0;
+border:2px solid rgba(0,217,255,0.4);
+}
+
+.circle2{
+inset:25px;
+border:2px dashed rgba(139,92,246,0.4);
+animation-direction:reverse;
+}
+
+.circle3{
+inset:50px;
+border:2px solid rgba(0,255,157,0.4);
+}
+
+@keyframes rotate{
+from{
+transform:rotate(0deg);
+}
+to{
+transform:rotate(360deg);
+}
+}
+
+.profile-circle{
+position:absolute;
+inset:70px;
+border-radius:50%;
+overflow:hidden;
+
+border:5px solid rgba(255,255,255,0.1);
+
+background:
+linear-gradient(
+135deg,
+rgba(0,217,255,0.22),
+rgba(139,92,246,0.22)
+);
+
+box-shadow:
+0 0 50px rgba(0,217,255,0.25),
+inset 0 0 30px rgba(255,255,255,0.05);
+}
+
+.profile-circle img{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:50%;
+transition:0.5s;
+}
+
+.profile-circle:hover img{
+transform:scale(1.08);
+}
+
+/* =========================================================
+SECTION
+========================================================= */
+
+section{
+padding:120px 80px;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:70px;
+}
+
+.section-title h2{
+font-size:56px;
+margin-bottom:15px;
+}
+
+.section-title h2 span{
+background:linear-gradient(
+90deg,
+var(--cyan),
+var(--purple)
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.section-title p{
+color:var(--muted);
+max-width:700px;
+margin:auto;
+line-height:1.8;
+}
+
+/* =========================================================
+GLASS CARD
+========================================================= */
+
+.glass-card{
+background:var(--glass);
+border:1px solid var(--border);
+border-radius:var(--radius);
+padding:40px;
+backdrop-filter:blur(18px);
+transition:0.5s;
+position:relative;
+overflow:hidden;
+}
+
+.glass-card:hover{
+transform:translateY(-12px);
+box-shadow:var(--shadow);
+}
+
+/* =========================================================
+ABOUT
+========================================================= */
+
+.about-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+}
+
+.about-text{
+line-height:1.9;
+color:var(--muted);
+}
+
+.info-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+margin-top:30px;
+}
+
+.info-box{
+background:rgba(255,255,255,0.04);
+padding:20px;
+border-radius:16px;
+border:1px solid rgba(255,255,255,0.06);
+}
+
+.info-box h5{
+color:var(--cyan);
+margin-bottom:10px;
+}
+
+/* =========================================================
+SKILLS
+========================================================= */
+
+.skills-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+}
+
+.skill{
+margin-bottom:22px;
+}
+
+.skill-name{
+display:flex;
+justify-content:space-between;
+margin-bottom:10px;
+}
+
+.bar{
+height:10px;
+border-radius:20px;
+background:rgba(255,255,255,0.08);
+overflow:hidden;
+}
+
+.fill{
+height:100%;
+border-radius:20px;
+background:linear-gradient(
+90deg,
+var(--cyan),
+var(--purple)
+);
+}
+
+/* =========================================================
+PROJECTS
+========================================================= */
+
+.projects-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+gap:35px;
+}
+
+.project-card{
+transition:0.5s;
+position:relative;
+overflow:hidden;
+}
+
+.project-card:hover{
+transform:
+translateY(-15px)
+scale(1.02);
+
+box-shadow:
+0 0 25px rgba(0,217,255,0.2),
+0 0 60px rgba(139,92,246,0.15);
+}
+
+.project-image{
+height:240px;
+overflow:hidden;
+border-radius:18px;
+margin-bottom:25px;
+}
+
+.project-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:0.7s;
+}
+
+.project-card:hover img{
+transform:scale(1.12);
+}
+
+.project-card h3{
+font-size:28px;
+margin-bottom:15px;
+}
+
+.project-card p{
+line-height:1.8;
+color:var(--muted);
+margin-bottom:20px;
+}
+
+.tech-stack{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-bottom:25px;
+}
+
+.tech{
+padding:8px 15px;
+border-radius:30px;
+font-size:12px;
+
+background:rgba(255,255,255,0.06);
+border:1px solid rgba(255,255,255,0.08);
+
+transition:0.3s;
+}
+
+.tech:hover{
+background:linear-gradient(
+90deg,
+var(--cyan),
+var(--purple)
+);
+
+transform:translateY(-4px);
+}
+
+.project-buttons{
+display:flex;
+gap:15px;
+}
+
+.project-btn{
+padding:12px 20px;
+border-radius:40px;
+text-decoration:none;
+font-size:14px;
+transition:0.3s;
+color:white;
+}
+
+.live{
+background:linear-gradient(
+90deg,
+var(--cyan),
+var(--purple)
+);
+}
+
+.code{
+border:1px solid rgba(255,255,255,0.1);
+}
+
+.project-btn:hover{
+transform:translateY(-5px);
+}
+
+/* =========================================================
+ACHIEVEMENTS
+========================================================= */
+
+.achievements{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.achievement-box{
+text-align:center;
+padding:50px 30px;
+}
+
+.achievement-box h1{
+font-size:60px;
+
+background:linear-gradient(
+90deg,
+var(--cyan),
+var(--purple)
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+margin-bottom:10px;
+}
+
+.achievement-box p{
+color:var(--muted);
+}
+
+/* =========================================================
+CONTACT
+========================================================= */
+
+.contact-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+}
+
+.contact-left h3{
+font-size:42px;
+margin-bottom:20px;
+}
+
+.contact-left p{
+line-height:1.9;
+color:var(--muted);
+margin-bottom:30px;
+}
+
+.contact-links{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.contact-links a{
+text-decoration:none;
+padding:18px 24px;
+border-radius:18px;
+
+background:rgba(255,255,255,0.05);
+
+border:1px solid rgba(255,255,255,0.08);
+
+color:white;
+
+transition:0.3s;
+}
+
+.contact-links a:hover{
+transform:translateX(10px);
+border-color:var(--cyan);
+box-shadow:var(--shadow);
+}
+
+.contact-form input,
+.contact-form textarea{
+width:100%;
+padding:18px;
+margin-bottom:20px;
+
+border:none;
+outline:none;
+
+border-radius:16px;
+
+background:rgba(255,255,255,0.05);
+
+color:white;
+
+border:1px solid rgba(255,255,255,0.08);
+
+font-family:'Outfit',sans-serif;
+}
+
+.contact-form textarea{
+height:160px;
+resize:none;
+}
+
+.contact-form button{
+width:100%;
+padding:18px;
+
+border:none;
+border-radius:16px;
+
+background:linear-gradient(
+90deg,
+var(--cyan),
+var(--purple)
+);
+
+color:white;
+font-weight:700;
+
+cursor:pointer;
+transition:0.4s;
+}
+
+.contact-form button:hover{
+transform:translateY(-5px);
+box-shadow:var(--shadow);
+}
+
+/* =========================================================
+FOOTER
+========================================================= */
+
+footer{
+padding:50px;
+text-align:center;
+border-top:1px solid rgba(255,255,255,0.08);
+color:var(--muted);
+}
+
+/* =========================================================
+RESPONSIVE
+========================================================= */
+
+@media(max-width:1100px){
+
+.hero-container,
+.about-grid,
+.contact-grid{
+grid-template-columns:1fr;
+}
+
+.hero-right{
+order:-1;
+}
+
+.hero-left{
+text-align:center;
+}
+
+.hero-buttons{
+justify-content:center;
+}
+
+.photo-wrapper{
+width:360px;
+height:360px;
+}
+
+}
+
+@media(max-width:768px){
+
+nav{
+padding:18px 25px;
+}
+
+.nav-links{
+display:none;
+}
+
+.hero{
+padding:150px 25px 80px;
+}
+
+section{
+padding:90px 25px;
+}
+
+.hero-left h1{
+font-size:54px;
+}
+
+.section-title h2{
+font-size:42px;
+}
+
+.photo-wrapper{
+width:300px;
+height:300px;
+}
+
+.profile-circle{
+inset:45px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PARTICLE BACKGROUND -->
+
+<canvas id="particles"></canvas>
+
+<!-- =========================================================
+NAVBAR
+========================================================= -->
+
+<nav>
+
+<a href="#" class="logo">
+Naga<span>Akhil</span>
+</a>
+
+<div class="nav-links">
+
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#achievements">Achievements</a>
+<a href="#contact">Contact</a>
+
+</div>
+
+<a href="resume.pdf" download class="resume-btn">
+Download Resume
+</a>
+
+</nav>
+
+<!-- =========================================================
+HOME
+========================================================= -->
+
+<section class="hero" id="home">
+
+<div class="hero-container">
+
+<div class="hero-left">
+
+<h4>WELCOME TO MY PORTFOLIO</h4>
+
+<h1>
+Hi, I'm
+<span>Naga Akhil</span>
+</h1>
+
+<div class="typing" id="typing"></div>
+
+<p>
+Passionate AI & Full Stack Developer building futuristic web applications, machine learning systems, premium interfaces, and intelligent software solutions.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#projects" class="btn btn-primary">
+View Projects
+</a>
+
+<a href="#contact" class="btn btn-secondary">
+Hire Me
+</a>
+
+</div>
+
+</div>
+
+<div class="hero-right">
+
+<div class="photo-wrapper">
+
+<div class="circle1"></div>
+<div class="circle2"></div>
+<div class="circle3"></div>
+
+<div class="profile-circle">
+
+<img src="./photo.jpeg">
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =========================================================
+ABOUT
+========================================================= -->
+
+<section id="about">
+
+<div class="section-title">
+
+<h2>About <span>Me</span></h2>
+
+<p>
+AI Enthusiast, Java Programmer, Full Stack Developer, and Machine Learning Engineer passionate about intelligent systems and futuristic applications.
+</p>
+
+</div>
+
+<div class="about-grid">
+
+<div class="glass-card">
+
+<h2 style="margin-bottom:25px;">
+Career Objective
+</h2>
+
+<p class="about-text">
+
+To obtain a challenging role in a reputed organization where I can apply my Full Stack Development, Artificial Intelligence, and Machine Learning skills to develop innovative real-world applications.
+
+</p>
+
+<div class="info-grid">
+
+<div class="info-box">
+<h5>Name</h5>
+<p>Dasari Naga Akhil</p>
+</div>
+
+<div class="info-box">
+<h5>Email</h5>
+<p>dasaria849@gmail.com</p>
+</div>
+
+<div class="info-box">
+<h5>Location</h5>
+<p>Andhra Pradesh, India</p>
+</div>
+
+<div class="info-box">
+<h5>Role</h5>
+<p>AI & Full Stack Developer</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="glass-card">
+
+<h2 style="margin-bottom:25px;">
+Education
+</h2>
+
+<p class="about-text">
+
+B.Tech Computer Science Engineering focused on Artificial Intelligence, Machine Learning, Full Stack Development, Data Science, and Cloud Technologies.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =========================================================
+SKILLS
+========================================================= -->
+
+<section id="skills">
+
+<div class="section-title">
+
+<h2>My <span>Skills</span></h2>
+
+<p>
+Professional technical skills and modern technologies.
+</p>
+
+</div>
+
+<div class="skills-grid">
+
+<div class="glass-card">
+
+<h3 style="margin-bottom:25px;">
+Programming
+</h3>
+
+<div class="skill">
+
+<div class="skill-name">
+<span>Java</span>
+<span>90%</span>
+</div>
+
+<div class="bar">
+<div class="fill" style="width:90%"></div>
+</div>
+
+</div>
+
+<div class="skill">
+
+<div class="skill-name">
+<span>Python</span>
+<span>92%</span>
+</div>
+
+<div class="bar">
+<div class="fill" style="width:92%"></div>
+</div>
+
+</div>
+
+<div class="skill">
+
+<div class="skill-name">
+<span>JavaScript</span>
+<span>88%</span>
+</div>
+
+<div class="bar">
+<div class="fill" style="width:88%"></div>
+</div>
+
+</div>
+
+</div>
+
+<div class="glass-card">
+
+<h3 style="margin-bottom:25px;">
+Frontend
+</h3>
+
+<div class="skill">
+
+<div class="skill-name">
+<span>HTML</span>
+<span>95%</span>
+</div>
+
+<div class="bar">
+<div class="fill" style="width:95%"></div>
+</div>
+
+</div>
+
+<div class="skill">
+
+<div class="skill-name">
+<span>CSS</span>
+<span>92%</span>
+</div>
+
+<div class="bar">
+<div class="fill" style="width:92%"></div>
+</div>
+
+</div>
+
+<div class="skill">
+
+<div class="skill-name">
+<span>React JS</span>
+<span>85%</span>
+</div>
+
+<div class="bar">
+<div class="fill" style="width:85%"></div>
+</div>
+
+</div>
+
+</div>
+
+<div class="glass-card">
+
+<h3 style="margin-bottom:25px;">
+Backend & ML
+</h3>
+
+<div class="skill">
+
+<div class="skill-name">
+<span>Machine Learning</span>
+<span>91%</span>
+</div>
+
+<div class="bar">
+<div class="fill" style="width:91%"></div>
+</div>
+
+</div>
+
+<div class="skill">
+
+<div class="skill-name">
+<span>Node JS</span>
+<span>82%</span>
+</div>
+
+<div class="bar">
+<div class="fill" style="width:82%"></div>
+</div>
+
+</div>
+
+<div class="skill">
+
+<div class="skill-name">
+<span>SQL</span>
+<span>85%</span>
+</div>
+
+<div class="bar">
+<div class="fill" style="width:85%"></div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =========================================================
+PROJECTS
+========================================================= -->
+
+<section id="projects">
+
+<div class="section-title">
+
+<h2>Featured <span>Projects</span></h2>
+
+<p>
+Professional AI, ML, and Full Stack projects with premium futuristic UI.
+</p>
+
+</div>
+
+<div class="projects-grid">
+
+<!-- PROJECT 1 -->
+
+<div class="glass-card project-card">
+
+<div class="project-image">
+<img src="https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?q=80&w=1200&auto=format&fit=crop">
+</div>
+
+<h3>Netflix Clone Website</h3>
+
+<p>
+Premium Netflix-inspired movie streaming website with cinematic UI, hover effects, responsive layouts, and interactive modern design using HTML, CSS, and JavaScript.
+</p>
+
+<div class="tech-stack">
+
+<div class="tech">HTML5</div>
+<div class="tech">CSS3</div>
+<div class="tech">JavaScript</div>
+<div class="tech">Responsive UI</div>
+
+</div>
+
+<div class="project-buttons">
+
+<a href="#" class="project-btn live">
+Live Demo
+</a>
+
+<a href="https://github.com" target="_blank" class="project-btn code">
+GitHub
+</a>
+
+</div>
+
+</div>
+
+<!-- PROJECT 2 -->
+
+<div class="glass-card project-card">
+
+<div class="project-image">
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop">
+</div>
+
+<h3>Knight Portfolio Website</h3>
+
+<p>
+Modern futuristic portfolio website designed with advanced animations, premium glassmorphism effects, particles, responsive layouts, and interactive UI experience.
+</p>
+
+<div class="tech-stack">
+
+<div class="tech">Frontend</div>
+<div class="tech">Animations</div>
+<div class="tech">UI/UX</div>
+<div class="tech">JavaScript</div>
+
+</div>
+
+<div class="project-buttons">
+
+<a href="#" class="project-btn live">
+Live Demo
+</a>
+
+<a href="https://github.com" target="_blank" class="project-btn code">
+GitHub
+</a>
+
+</div>
+
+</div>
+
+<!-- PROJECT 3 -->
+
+<div class="glass-card project-card">
+
+<div class="project-image">
+<img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1200&auto=format&fit=crop">
+</div>
+
+<h3>
+Tracing and Predicting Student Performance Using Machine Learning
+</h3>
+
+<p>
+An intelligent ML-based system developed for tracing, monitoring, analyzing, and predicting student academic performance using advanced prediction algorithms and analytics techniques.
+</p>
+
+<div class="tech-stack">
+
+<div class="tech">Python</div>
+<div class="tech">Machine Learning</div>
+<div class="tech">Tkinter</div>
+<div class="tech">Random Forest</div>
+
+</div>
+
+<div class="project-buttons">
+
+<a href="#" class="project-btn live">
+Project Demo
+</a>
+
+<a href="https://github.com" target="_blank" class="project-btn code">
+GitHub
+</a>
+
+</div>
+
+</div>
+
+<!-- PROJECT 4 -->
+
+<div class="glass-card project-card">
+
+<div class="project-image">
+<img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200&auto=format&fit=crop">
+</div>
+
+<h3>AI Smart Surveillance System</h3>
+
+<p>
+AI-powered smart surveillance and crowd management system using CCTV infrastructure for intelligent monitoring, crime prevention, and activity detection.
+</p>
+
+<div class="tech-stack">
+
+<div class="tech">AI</div>
+<div class="tech">OpenCV</div>
+<div class="tech">Deep Learning</div>
+<div class="tech">Python</div>
+
+</div>
+
+<div class="project-buttons">
+
+<a href="#" class="project-btn live">
+Live Demo
+</a>
+
+<a href="https://github.com" target="_blank" class="project-btn code">
+GitHub
+</a>
+
+</div>
+
+</div>
+
+<!-- PROJECT 5 -->
+
+<div class="glass-card project-card">
+
+<div class="project-image">
+<img src="https://images.unsplash.com/photo-1510511459019-5dda7724fd87?q=80&w=1200&auto=format&fit=crop">
+</div>
+
+<h3>AI Malware Detection System</h3>
+
+<p>
+Advanced malware detection system with VirusTotal API integration, intelligent file analysis, phishing detection, and Tkinter GUI dashboard.
+</p>
+
+<div class="tech-stack">
+
+<div class="tech">Python</div>
+<div class="tech">Cyber Security</div>
+<div class="tech">Tkinter</div>
+<div class="tech">VirusTotal API</div>
+
+</div>
+
+<div class="project-buttons">
+
+<a href="#" class="project-btn live">
+View Project
+</a>
+
+<a href="https://github.com" target="_blank" class="project-btn code">
+GitHub
+</a>
+
+</div>
+
+</div>
+
+<!-- PROJECT 6 -->
+
+<div class="glass-card project-card">
+
+<div class="project-image">
+<img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=1200&auto=format&fit=crop">
+</div>
+
+<h3>Library Management System</h3>
+
+<p>
+Professional Library Management System with modern colorful UI, CSV storage, Tkinter dashboard, and premium user-friendly design.
+</p>
+
+<div class="tech-stack">
+
+<div class="tech">Python</div>
+<div class="tech">Tkinter</div>
+<div class="tech">CSV</div>
+<div class="tech">GUI</div>
+
+</div>
+
+<div class="project-buttons">
+
+<a href="#" class="project-btn live">
+Project Demo
+</a>
+
+<a href="https://github.com" target="_blank" class="project-btn code">
+GitHub
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =========================================================
+ACHIEVEMENTS
+========================================================= -->
+
+<section id="achievements">
+
+<div class="section-title">
+
+<h2>My <span>Achievements</span></h2>
+
+<p>
+Highlights of my technical journey and achievements.
+</p>
+
+</div>
+
+<div class="achievements">
+
+<div class="glass-card achievement-box">
+<h1>15+</h1>
+<p>Projects Completed</p>
+</div>
+
+<div class="glass-card achievement-box">
+<h1>10+</h1>
+<p>Technologies Learned</p>
+</div>
+
+<div class="glass-card achievement-box">
+<h1>100+</h1>
+<p>Programming Problems Solved</p>
+</div>
+
+<div class="glass-card achievement-box">
+<h1>2026</h1>
+<p>Graduation Year</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- =========================================================
+CONTACT
+========================================================= -->
+
+<section id="contact">
+
+<div class="section-title">
+
+<h2>Contact <span>Me</span></h2>
+
+<p>
+Let's connect for internships, software development roles, or collaborations.
+</p>
+
+</div>
+
+<div class="contact-grid">
+
+<div class="contact-left">
+
+<h3>
+Let's Build Something Amazing 🚀
+</h3>
+
+<p>
+Open for internships, AI projects, Full Stack Development, Machine Learning, and software engineering opportunities.
+</p>
+
+<div class="contact-links">
+
+<a href="mailto:dasaria849@gmail.com">
+📧 Email Me
+</a>
+
+<a href="https://github.com" target="_blank">
+🐙 GitHub Profile
+</a>
+
+<a href="https://linkedin.com" target="_blank">
+💼 LinkedIn Profile
+</a>
+
+<a href="tel:+919999999999">
+📞 Call Me
+</a>
+
+</div>
+
+</div>
+
+<div class="glass-card">
+
+<form class="contact-form">
+
+<input type="text" placeholder="Your Name">
+
+<input type="email" placeholder="Your Email">
+
+<textarea placeholder="Your Message"></textarea>
+
+<button type="submit">
+Send Message
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =========================================================
+FOOTER
+========================================================= -->
+
+<footer>
+
+<p>
+© 2026 Dasari Naga Akhil • AI & Full Stack Developer
+</p>
+
+</footer>
+
+<!-- =========================================================
+JAVASCRIPT
+========================================================= -->
+
+<script>
+
+/* =========================================================
+TYPING EFFECT
+========================================================= */
+
+const typing = document.getElementById("typing");
+
+const words = [
+
+"Full Stack Developer",
+"Machine Learning Engineer",
+"AI Enthusiast",
+"Frontend Designer",
+"Java Programmer"
+
+];
+
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect(){
+
+const currentWord = words[wordIndex];
+
+if(!deleting){
+
+typing.textContent =
+currentWord.substring(0,charIndex++);
+
+}
+
+else{
+
+typing.textContent =
+currentWord.substring(0,charIndex--);
+
+}
+
+if(charIndex === currentWord.length + 1){
+
+deleting = true;
+
+setTimeout(typeEffect,1200);
+
+return;
+
+}
+
+if(charIndex === 0 && deleting){
+
+deleting = false;
+
+wordIndex = (wordIndex + 1) % words.length;
+
+}
+
+setTimeout(typeEffect,deleting ? 60 : 120);
+
+}
+
+typeEffect();
+
+/* =========================================================
+PARTICLES
+========================================================= */
+
+const canvas =
+document.getElementById("particles");
+
+const ctx =
+canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i=0;i<120;i++){
+
+particles.push({
+
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+
+r:Math.random()*2+1,
+
+dx:(Math.random()-0.5),
+dy:(Math.random()-0.5)
+
+});
+
+}
+
+function animate(){
+
+ctx.clearRect(
+0,
+0,
+canvas.width,
+canvas.height
+);
+
+particles.forEach(p=>{
+
+ctx.beginPath();
+
+ctx.arc(
+p.x,
+p.y,
+p.r,
+0,
+Math.PI*2
+);
+
+ctx.fillStyle =
+"rgba(0,217,255,0.7)";
+
+ctx.fill();
+
+p.x += p.dx;
+p.y += p.dy;
+
+if(p.x<0 || p.x>canvas.width)
+p.dx *= -1;
+
+if(p.y<0 || p.y>canvas.height)
+p.dy *= -1;
+
+});
+
+requestAnimationFrame(animate);
+
+}
+
+animate();
+
+window.addEventListener(
+"resize",
+()=>{
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+}
+);
+
+/* =========================================================
+SCROLL ANIMATION
+========================================================= */
+
+const cards =
+document.querySelectorAll('.glass-card');
+
+const observer =
+new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.style.opacity = 1;
+
+entry.target.style.transform =
+'translateY(0px)';
+
+}
+
+});
+
+},{threshold:0.1});
+
+cards.forEach(card=>{
+
+card.style.opacity = 0;
+
+card.style.transform =
+'translateY(50px)';
+
+card.style.transition = '0.8s';
+
+observer.observe(card);
+
+});
+
+/* =========================================================
+PROJECT GLOW EFFECT
+========================================================= */
+
+const projectCards =
+document.querySelectorAll('.project-card');
+
+projectCards.forEach(card=>{
+
+card.addEventListener('mousemove',e=>{
+
+const rect =
+card.getBoundingClientRect();
+
+const x =
+e.clientX - rect.left;
+
+const y =
+e.clientY - rect.top;
+
+card.style.background = `
+radial-gradient(
+circle at ${x}px ${y}px,
+rgba(0,217,255,0.12),
+rgba(255,255,255,0.03)
+)
+`;
+
+});
+
+card.addEventListener(
+'mouseleave',
+()=>{
+
+card.style.background =
+'rgba(255,255,255,0.05)';
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
